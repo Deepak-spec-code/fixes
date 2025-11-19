@@ -31,16 +31,16 @@ import {
 import { useSelector } from "react-redux";
 
 // live key
-const stripePromise = loadStripe(
-  "pk_live_51LFh2OJsNwj9rybc0tvpLTAqLfEweHmbDAkv3YukrUIXrIxtXPd7tqBvGxSSZEA55r3KlH2V7AZETbQhuqwn4OqT00NdPDedFd"
-);
+// const stripePromise = loadStripe(
+//   "pk_live_51LFh2OJsNwj9rybc0tvpLTAqLfEweHmbDAkv3YukrUIXrIxtXPd7tqBvGxSSZEA55r3KlH2V7AZETbQhuqwn4OqT00NdPDedFd"
+// );
 
 // ------------------------------------
 // testing
 
-// const stripePromise = loadStripe(
-//   "pk_test_51LFh2OJsNwj9rybczkrJhz3tV7ve8NEGquIRdIt0TqqMlBEZaZmeoIHkITvpPdPBFW36Cwgbztkj44iiN4igjc4300OB2xb1bU"
-// );
+const stripePromise = loadStripe(
+  "pk_test_51LFh2OJsNwj9rybczkrJhz3tV7ve8NEGquIRdIt0TqqMlBEZaZmeoIHkITvpPdPBFW36Cwgbztkj44iiN4igjc4300OB2xb1bU"
+);
 
 // -------------------------------------
 
@@ -88,11 +88,7 @@ function CheckoutForm({
         setDialogOpen(true);
 
         try {
-          const res = await fetch(
-            "https://ne-games.com/leaderBoard/api/user/buySubscription",
-            {
-              method: "POST",
-              headers: {
+          const res = await fetch("https://ne-games.com/leaderBoard/api/user/buySubscription",{ method: "POST",headers: {
                 "Content-Type": "application/json",
                 APPKEY,
               },
@@ -108,7 +104,7 @@ function CheckoutForm({
               }),
             }
           );
-
+          console.log("raja",res)
           const result = await res.json();
 
           const getRes = await fetch(
@@ -259,7 +255,9 @@ export default function SubscriptionPlan({ ladderId }) {
           headers: { "Content-Type": "application/json", APPKEY },
           body: JSON.stringify({ amount: Math.round(yearlyCost * 100) }),
         }
+        
       );
+      console.log("deeee",res)
       const data = await res.json();
       if (data.paymentIntent) setYearlyClientSecret(data.paymentIntent);
     }

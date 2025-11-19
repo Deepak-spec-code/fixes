@@ -29,7 +29,7 @@ const fadeIn = {
   visible: { opacity: 1 },
 };
 
-const RemovePlayerBox = ({ onClose }) => { // ✅ receive onClose from parent
+const RemovePlayerBox = ({ onClose }) => { 
   const [rank, setRank] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
@@ -49,7 +49,6 @@ const RemovePlayerBox = ({ onClose }) => { // ✅ receive onClose from parent
     setIsLoading(true);
 
     try {
-      // ✅ Close dialog immediately
       onClose?.();
 
       await axios.post(
@@ -63,7 +62,7 @@ const RemovePlayerBox = ({ onClose }) => { // ✅ receive onClose from parent
 
  
 
-      // ✅ Refresh leaderboard and activity log immediately
+
       dispatch(fetchLeaderboard({ ladder_id }));
       dispatch(fetchUserActivity({ ladder_id }));
 
